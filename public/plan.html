@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07080A">
+<title>Kalvion build plan</title>
+<meta name="description" content="An AI build plan created with the Kalvion Project Scoper. Make your own in seconds.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kalvion">
+<meta property="og:title" content="Kalvion build plan">
+<meta property="og:description" content="An AI build plan created with the Kalvion Project Scoper. Make your own in seconds.">
+<meta property="og:image" content="https://kalvion.tech/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@kalvionHQ">
+<meta name="twitter:image" content="https://kalvion.tech/og.jpg">
+<link rel="icon" type="image/png" href="/mark.png">
+<link rel="alternate" type="application/rss+xml" title="Kalvion changelog" href="https://kalvion.tech/changelog.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/kv.css">
+<style>
+.brief{color:#b9bcc2;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/" aria-label="Kalvion home"><img src="/mark.png" alt=""><b>KALVION</b></a><nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/use-cases">Use cases</a><a href="/scope">Scope</a><a href="/roi">ROI</a><a href="/insights">Insights</a><a href="/playground">Playground</a><a href="/docs">API Docs</a><a href="/dashboard">Dashboard</a><a href="/status">Status</a></nav></div></header>
+
+<main class="wrap" style="max-width:860px">
+  <div class="page-head">
+    <span class="label gold">Shared build plan</span>
+    <h1 style="margin-top:14px">An AI <em>build plan</em></h1>
+    <p>Made with the Kalvion Project Scoper. Review it, then talk to the team that can build it.</p>
+  </div>
+  <div class="panel" id="wrap">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span class="label gold">The plan</span><span class="pill" id="badge" hidden></span></div>
+    <div id="res"><p class="msg" style="margin-top:16px"><span class="spin"></span> Loading plan…</p></div>
+    <div id="briefbox" hidden style="margin-top:18px"><span class="label">The problem as described</span><p class="brief" id="brief"></p></div>
+    <div class="acts" id="acts" hidden>
+      <button class="btn" id="send" type="button">Discuss this plan with Kalvion →</button>
+      <button class="mini" id="copy" type="button">Copy link</button>
+      <a class="mini" href="/scope" style="text-decoration:none">Make my own plan</a>
+    </div>
+    <p class="label" id="date" style="margin-top:16px"></p>
+  </div>
+</main>
+<script src="/kv-plan.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var id=new URLSearchParams(location.search).get('id')||'';
+  function nf(t){ $('res').innerHTML='<p class="msg err" style="margin-top:16px">'+t+'</p><div class="acts"><a class="btn" href="/scope">Make a plan</a></div>' }
+  if(!/^[A-Za-z0-9]{10}$/.test(id)) return nf('This link is not valid.');
+  fetch('/api/plans/'+id).then(function(r){return r.json()}).then(function(d){
+    if(d.error) return nf('This plan was not found. It may have been mistyped.');
+    var r=KVPlan.render(d.plan); $('res').innerHTML=r.html;
+    if(r.solution){ $('badge').hidden=false; $('badge').textContent=r.solution }
+    if(d.brief){ $('briefbox').hidden=false; $('brief').textContent=d.brief }
+    if(d.created) $('date').textContent='Created '+new Date(d.created).toLocaleDateString([], {day:'numeric',month:'short',year:'numeric'});
+    $('acts').hidden=false;
+    $('send').onclick=function(){
+      try{ localStorage.setItem('kv_scope',JSON.stringify({brief:(d.brief||'').slice(0,800),plan:d.plan.slice(0,2500),model:KVPlan.model(r.fields)})) }catch(e){}
+      location.href='/#contact';
+    };
+    $('copy').onclick=function(){ KVPlan.copy(location.href,this,'Copy link') };
+  }).catch(function(){ nf('Could not load the plan. Check your connection.') });
+})();
+</script>
+<footer class="foot"><div class="wrap"><a class="logo" href="/"><img src="/mark.png" alt="" style="width:26px;height:26px"><b style="font-size:12px">KALVION</b></a><nav><a href="/use-cases">Use cases</a><a href="/scope">Project Scoper</a><a href="/roi">ROI Calculator</a><a href="/insights">Insights</a><a href="/playground">Playground</a><a href="/docs">API Docs</a><a href="/dashboard">Dashboard</a><a href="/status">Status</a><a href="/changelog">Changelog</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="https://x.com/kalvionHQ" rel="noopener">X · @kalvionHQ</a></nav><span class="label">© 2026 Kalvion</span></div></footer>
+</body>
+</html>

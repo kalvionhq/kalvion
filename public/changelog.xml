@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Kalvion changelog</title><link>https://kalvion.tech/changelog</link><description>Every Kalvion release, one dated entry per change.</description><language>en</language><lastBuildDate>Sat, 28 Nov 2026 09:00:00 +0000</lastBuildDate><atom:link href="https://kalvion.tech/changelog.xml" rel="self" type="application/rss+xml"/><item><title>Scoper, ROI, use cases and insights</title><link>https://kalvion.tech/changelog#2026-11-28</link><guid isPermaLink="true">https://kalvion.tech/changelog#2026-11-28</guid><pubDate>Sat, 28 Nov 2026 09:00:00 +0000</pubDate><description>- Project Scoper: describe a business problem and get a build plan with steps, integrations, timeline and engagement model in seconds
+- Send the plan to the Kalvion team in one tap, or share it with your team by link
+- ROI Calculator: hours and money saved per year, payback and 3-year return
+- Use Case Library: 12 use cases across 6 industries, each one-tap to scope
+- Insights: practical guides on agents, RAG, pilots and private AI
+- API Playground with 8 ready-made agent templates and copy-paste code in curl, Python or JavaScript</description></item><item><title>Docs, dashboard and status</title><link>https://kalvion.tech/changelog#2026-11-25</link><guid isPermaLink="true">https://kalvion.tech/changelog#2026-11-25</guid><pubDate>Wed, 25 Nov 2026 09:00:00 +0000</pubDate><description>- API docs with curl, Python and JavaScript examples
+- Dashboard to check your key&#x27;s usage
+- Live status page for the API and each model
+- Official $KALV section with one-tap CA copy
+- FAQ, Terms and Privacy pages</description></item><item><title>Live demos</title><link>https://kalvion.tech/changelog#2026-11-19</link><guid isPermaLink="true">https://kalvion.tech/changelog#2026-11-19</guid><pubDate>Thu, 19 Nov 2026 09:00:00 +0000</pubDate><description>- Every solution card opens a working AI demo
+- Case studies and engagement models are clickable
+- Groq added as primary model with Gemini as backup</description></item><item><title>Kalvion goes live</title><link>https://kalvion.tech/changelog#2026-11-18</link><guid isPermaLink="true">https://kalvion.tech/changelog#2026-11-18</guid><pubDate>Wed, 18 Nov 2026 09:00:00 +0000</pubDate><description>- kalvion.tech launched with HTTPS
+- Kalvion API with free keys and automatic fallback
+- hello@kalvion.tech</description></item></channel></rss>

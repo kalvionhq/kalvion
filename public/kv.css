@@ -1,0 +1,92 @@
+/* Kalvion shared styles for app pages (chat, docs, dashboard, status, legal). Same tokens as the home page. */
+:root{
+  --void:#07080a; --panel:#0e1013; --line:#1e2228; --text:#ece9e2; --dim:#8b8f97; --gold:#e6cfa3; --gold-deep:#a8885a;
+  --ok:#7fd6a4; --warn:#f0c27a; --bad:#f08a7a;
+  --sans:"Geist","Helvetica Neue",Arial,sans-serif; --mono:"Geist Mono",ui-monospace,"SFMono-Regular",Menlo,monospace; --serif:"Instrument Serif","Times New Roman",serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--void);color:var(--text);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--gold);color:var(--void)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.gold{color:var(--gold)}
+em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold);letter-spacing:-.01em}
+h1,h2,h3{margin:0;font-weight:300;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,64px)}
+h2{font-size:clamp(26px,3.6vw,36px)}
+h3{font-size:19px;font-weight:500;letter-spacing:-.015em}
+p{margin:0}
+code,pre{font-family:var(--mono)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(7,8,10,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo img{width:32px;height:32px;filter:drop-shadow(0 0 10px rgba(230,207,163,.28))}
+.logo b{font-weight:500;font-size:14px;letter-spacing:.42em}
+.nav{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{text-decoration:none;font-size:13px;color:var(--dim);padding:7px 11px;border-radius:999px;white-space:nowrap}
+.nav a:hover{color:var(--text)}
+.nav a[aria-current="page"]{color:var(--gold);background:#15130f}
+@media (max-width:640px){.logo b{display:none}}
+
+/* buttons + fields */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 13px var(--sans);padding:11px 18px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:var(--void);cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--gold)}
+.btn.line{background:transparent;color:var(--text);border-color:#3a3f47}
+.btn.line:hover{border-color:var(--gold);color:var(--gold)}
+.btn:disabled{opacity:.5;cursor:default}
+.mini{font:500 12px var(--sans);padding:7px 12px;border-radius:999px;border:1px solid #3a3f47;background:transparent;color:var(--text);cursor:pointer}
+.mini:hover{border-color:var(--gold);color:var(--gold)}
+label{display:grid;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+input,select,textarea{font:inherit;font-family:var(--sans);font-size:15px;font-weight:300;letter-spacing:0;text-transform:none;color:var(--text);background:#050607;border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.msg{font-size:14px;min-height:1.4em}
+.msg.err{color:var(--bad)}
+.pill{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.dot.ok{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.dot.warn{background:var(--warn);box-shadow:0 0 10px var(--warn)}
+.dot.bad{background:var(--bad);box-shadow:0 0 10px var(--bad)}
+pre.code{margin:0;background:#050607;border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto;font-size:13px;line-height:1.65;color:#b9bcc2}
+pre.code .k{color:var(--gold)} pre.code .c{color:#5d6168}
+.page-head{padding:56px 0 30px}
+.page-head p{color:#b9bcc2;font-size:17px;max-width:62ch;margin-top:16px}
+footer.foot{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:60px}
+footer.foot .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+footer.foot nav{display:flex;gap:18px;flex-wrap:wrap}
+footer.foot a{font-size:13px;color:var(--dim);text-decoration:none}
+footer.foot a:hover{color:var(--gold)}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-1px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* build plan blocks (scope + shared plan) */
+.plan{display:grid;gap:10px;margin-top:16px}
+.blk{background:#050607;border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.blk .label{display:block;margin-bottom:6px}
+.blk p,.blk ol{margin:0;color:#e2dfd8;font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.blk ol{padding-left:20px}.blk li{margin:3px 0}
+.blk.hl{border-color:#4a3f2c;background:#100e0a}
+.blk.hl p{font-size:18px;letter-spacing:-.01em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two > *{min-width:0}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+
+/* insights articles */
+.article{max-width:720px;margin:0 auto}
+.article .body{font-size:17.5px;line-height:1.75;color:#d6d3cc}
+.article .body h2{font-size:26px;margin:40px 0 12px;color:var(--text)}
+.article .body p{margin:0 0 18px}
+.article .body ul,.article .body ol{margin:0 0 18px;padding-left:22px}
+.article .body li{margin:6px 0}
+.article .body strong{font-weight:500;color:var(--text)}
+.article .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.article .cta{margin-top:40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
