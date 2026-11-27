@@ -1,5 +1,7 @@
 # Kalvion
 
+[![kalvion on HEY Research Lab](https://heyresearch.xyz/api/badge/kalvion)](https://heyresearch.xyz/project/kalvion?utm_source=badge&utm_medium=readme)
+
 Kalvion is an AI engineering studio. This repository is the source for **[kalvion.tech](https://kalvion.tech)**: the website, the public Kalvion API and the free tools built on it.
 
 - Website: https://kalvion.tech
